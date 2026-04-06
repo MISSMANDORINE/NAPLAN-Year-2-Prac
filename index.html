@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maths Adventure Quiz 🌟</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --card-bg: #FFFFFF;
+    --shadow: 0 6px 24px rgba(0,0,0,0.10);
+    --radius: 24px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(160deg, #B3E5FC 0%, #FFF8E7 50%, #DCEDC8 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 16px 48px;
+    overflow-x: hidden;
+  }
+
+  .cloud { position:fixed; background:rgba(255,255,255,.6); border-radius:50px; pointer-events:none; z-index:0; animation:float linear infinite; }
+  .cloud::before,.cloud::after { content:''; position:absolute; background:inherit; border-radius:50%; }
+  .cloud:nth-child(1){width:120px;height:40px;top:8%;left:-130px;animation-duration:28s}
+  .cloud:nth-child(1)::before{width:60px;height:55px;top:-25px;left:20px}
+  .cloud:nth-child(1)::after{width:45px;height:45px;top:-18px;left:55px}
+  .cloud:nth-child(2){width:90px;height:30px;top:20%;left:-100px;animation-duration:36s;animation-delay:-10s}
+  .cloud:nth-child(2)::before{width:45px;height:40px;top:-18px;left:15px}
+  .cloud:nth-child(2)::after{width:35px;height:35px;top:-14px;left:40px}
+  .cloud:nth-child(3){width:140px;height:45px;top:5%;left:-150px;animation-duration:44s;animation-delay:-20s}
+  .cloud:nth-child(3)::before{width:70px;height:65px;top:-30px;left:25px}
+  .cloud:nth-child(3)::after{width:55px;height:50px;top:-22px;left:65px}
+  @keyframes float{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 200px))}}
+
+  .bg-star{position:fixed;pointer-events:none;z-index:0;font-size:24px;animation:twinkle 3s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:.3;transform:scale(1)}50%{opacity:1;transform:scale(1.3)}}
+
+  .container { position:relative; z-index:1; width:100%; max-width:700px; }
+
+  /* HEADER */
+  .site-header{text-align:center;margin-bottom:24px;animation:popIn .7s cubic-bezier(.34,1.56,.64,1) both}
+  .site-header .mascot{font-size:60px;display:block;margin-bottom:4px}
+  .site-header h1{font-family:'Fredoka One',cursive;font-size:2.4rem;color:#2D6FA3;text-shadow:3px 3px 0 rgba(255,255,255,.7)}
+  .site-header p{color:#555;font-size:1rem;font-weight:600;margin-top:4px}
+  @keyframes popIn{from{opacity:0;transform:scale(.7) translateY(-20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+
+  /* CARD */
+  .card{background:var(--card-bg);border-radius:var(--radius);padding:30px 28px;box-shadow:var(--shadow),0 2px 0 #e0e0e0;animation:slideUp .5s cubic-bezier(.34,1.2,.64,1) both}
+  @keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+  /* HOME */
+  .home-card{text-align:center}
+  .home-card h2{font-family:'Fredoka One',cursive;font-size:1.7rem;color:#2D6FA3;margin-bottom:10px}
+  .home-card p{font-size:1.05rem;color:#555;margin-bottom:20px;line-height:1.6}
+  .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px}
+  .info-box{background:#F3F9FF;border-radius:16px;padding:14px 10px;border:2px solid #B3D8F5}
+  .info-box .icon{font-size:28px;display:block;margin-bottom:4px}
+  .info-box span{font-size:.9rem;font-weight:700;color:#2D6FA3}
+
+  /* BUTTONS */
+  .btn{display:inline-block;padding:16px 40px;border:none;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1.3rem;cursor:pointer;transition:transform .15s,box-shadow .15s;letter-spacing:.5px}
+  .btn:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.15)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:linear-gradient(135deg,#4FC3F7,#1E88E5);color:#fff;box-shadow:0 5px 0 #1565C0,0 6px 12px rgba(30,136,229,.3)}
+  .btn-secondary{background:linear-gradient(135deg,#FFD54F,#FFA000);color:#5D3600;box-shadow:0 5px 0 #E65100}
+  .btn-restart{background:linear-gradient(135deg,#66BB6A,#2E7D32);color:#fff;box-shadow:0 5px 0 #1B5E20;margin-top:20px}
+
+  /* TTS */
+  .tts-bar{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .tts-btn{display:flex;align-items:center;gap:7px;background:#EFF8FF;border:2px solid #B3D8F5;border-radius:50px;padding:9px 20px;font-family:'Nunito',sans-serif;font-size:.92rem;font-weight:800;color:#1E88E5;cursor:pointer;transition:background .15s,transform .15s;white-space:nowrap}
+  .tts-btn:hover{background:#DBEEFF;transform:scale(1.03)}
+  .tts-btn.speaking{background:#E3F2FD;border-color:#1E88E5;animation:pulse 1s ease-in-out infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(30,136,229,.4)}50%{box-shadow:0 0 0 6px rgba(30,136,229,0)}}
+
+  /* PROGRESS */
+  .progress-section{margin-bottom:18px}
+  .progress-label{display:flex;justify-content:space-between;font-weight:800;color:#2D6FA3;margin-bottom:8px;font-size:1rem}
+  .progress-bar-outer{background:#E3F2FD;border-radius:50px;height:18px;border:2px solid #B3D8F5;overflow:hidden}
+  .progress-bar-inner{height:100%;background:linear-gradient(90deg,#4FC3F7,#1E88E5);border-radius:50px;transition:width .5s cubic-bezier(.34,1.2,.64,1);position:relative}
+  .progress-bar-inner::after{content:'';position:absolute;top:3px;left:8px;right:8px;height:4px;background:rgba(255,255,255,.5);border-radius:50px}
+
+  /* Stars row */
+  .stars-row{display:flex;gap:5px;justify-content:center;margin-bottom:16px;flex-wrap:wrap}
+  .star-dot{font-size:20px}
+  .star-dot.earned{animation:starPop .4s cubic-bezier(.34,1.7,.64,1)}
+  @keyframes starPop{from{transform:scale(0)}to{transform:scale(1)}}
+
+  /* QUESTION */
+  .question-tag{display:inline-block;background:#E3F2FD;color:#1E88E5;font-weight:800;font-size:.8rem;padding:4px 14px;border-radius:50px;margin-bottom:12px;text-transform:uppercase;letter-spacing:.5px}
+  .question-text{font-size:1.4rem;font-weight:800;color:#1A1A2E;line-height:1.6;margin-bottom:20px}
+
+  /* OPTIONS */
+  .options-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+  .option-btn{background:#F8FBFF;border:3px solid #BBDEFB;border-radius:18px;padding:18px 14px;font-family:'Nunito',sans-serif;font-size:1.25rem;font-weight:800;color:#1E3A5F;cursor:pointer;transition:all .15s;text-align:center;box-shadow:0 4px 0 #BBDEFB}
+  .option-btn:hover:not(:disabled){background:#E3F2FD;border-color:#1E88E5;transform:translateY(-2px);box-shadow:0 6px 0 #1E88E5}
+  .option-btn:active:not(:disabled){transform:translateY(2px);box-shadow:none}
+  .option-btn.correct{background:#E8F5E9;border-color:#43A047;color:#1B5E20;box-shadow:0 4px 0 #43A047}
+  .option-btn.wrong{background:#FFEBEE;border-color:#E53935;color:#B71C1C;box-shadow:0 4px 0 #E53935}
+  .option-btn .opt-letter{display:block;font-size:.68rem;font-weight:700;opacity:.55;margin-bottom:4px;text-transform:uppercase;letter-spacing:1px}
+  .option-btn:disabled{cursor:default}
+
+  /* FEEDBACK */
+  .feedback-bubble{margin-top:18px;border-radius:18px;padding:16px 20px;display:none;animation:popIn .4s cubic-bezier(.34,1.4,.64,1)}
+  .feedback-bubble.show{display:block}
+  .feedback-bubble.correct-fb{background:#E8F5E9;border:3px solid #43A047;color:#1B5E20}
+  .feedback-bubble.wrong-fb{background:#FFF3E0;border:3px solid #FF9800;color:#4E342E}
+  .fb-title{font-size:1.1rem;font-weight:800;margin-bottom:8px}
+  .walkthrough{background:rgba(255,255,255,.65);border-radius:10px;padding:10px 14px;font-weight:600;font-size:.95rem;line-height:1.6}
+  .walk-steps{list-style:none;margin-top:8px;display:flex;flex-direction:column;gap:5px}
+  .walk-steps li{display:flex;gap:8px;align-items:flex-start}
+  .walk-steps li::before{content:'👉';flex-shrink:0}
+
+  .next-btn-wrap{text-align:center;margin-top:18px}
+
+  /* RESULTS */
+  .results-header{text-align:center;margin-bottom:24px}
+  .trophy{font-size:80px;display:block;animation:bounce 1s ease infinite alternate}
+  @keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-12px)}}
+  .results-header h2{font-family:'Fredoka One',cursive;font-size:2rem;color:#2D6FA3}
+  .score-circle{width:130px;height:130px;border-radius:50%;background:linear-gradient(135deg,#FFD54F,#FFA000);border:6px solid #FF6F00;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:16px auto;box-shadow:0 6px 0 #E65100,0 10px 20px rgba(255,160,0,.3)}
+  .score-num{font-family:'Fredoka One',cursive;font-size:2.6rem;color:#fff;line-height:1;text-shadow:2px 2px 0 rgba(0,0,0,.15)}
+  .score-label{font-size:.8rem;font-weight:800;color:rgba(255,255,255,.85);text-transform:uppercase;letter-spacing:1px}
+  .band-badge{display:inline-block;padding:10px 28px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1.2rem;margin:10px auto;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+  .band-3{background:linear-gradient(135deg,#66BB6A,#2E7D32);color:#fff}
+  .band-2{background:linear-gradient(135deg,#4FC3F7,#1E88E5);color:#fff}
+  .band-1{background:linear-gradient(135deg,#FFD54F,#FFA000);color:#4E2800}
+  .band-0{background:linear-gradient(135deg,#EF9A9A,#E53935);color:#fff}
+  .results-message{font-size:1.05rem;color:#555;font-weight:600;text-align:center;margin:8px 0 20px}
+
+  .review-title{font-family:'Fredoka One',cursive;font-size:1.3rem;color:#2D6FA3;margin-bottom:14px;padding-bottom:8px;border-bottom:3px dashed #B3D8F5}
+  .review-item{border-radius:16px;padding:16px 18px;margin-bottom:14px;border:3px solid transparent;animation:slideUp .4s ease both}
+  .review-item.correct-item{background:#F1FFF3;border-color:#A5D6A7}
+  .review-item.wrong-item{background:#FFF8F0;border-color:#FFCC80}
+  .ri-header{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .ri-badge{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+  .ri-badge.ok{background:#43A047;color:#fff}
+  .ri-badge.no{background:#E53935;color:#fff}
+  .ri-q{font-size:1rem;font-weight:800;color:#2D2D2D;flex:1}
+  .ri-answer{font-size:.93rem;font-weight:600;color:#555;margin-bottom:6px}
+  .ri-answer span{font-weight:800}
+  .ri-explanation{font-size:.93rem;background:rgba(255,255,255,.7);border-radius:10px;padding:10px 12px;color:#444;font-weight:600;line-height:1.6;border-left:4px solid #FFB300}
+
+  /* Confetti */
+  .confetti-wrap{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:999;overflow:hidden}
+  .confetti-piece{position:absolute;top:-20px;border-radius:3px;animation:confettiFall linear forwards}
+  @keyframes confettiFall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+
+  /* ===== TIMER WIDGET ===== */
+  #timerWidget {
+    position: fixed;
+    top: 50%;
+    right: 18px;
+    transform: translateY(-50%);
+    z-index: 100;
+    display: none; /* shown only during quiz */
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    border-radius: 20px;
+    padding: 14px 10px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.13), 0 2px 0 #e0e0e0;
+    border: 3px solid #B3D8F5;
+    min-width: 72px;
+    transition: border-color .4s, box-shadow .4s;
+  }
+  #timerWidget.show { display: flex; }
+  #timerWidget.warn {
+    border-color: #FFB300;
+    box-shadow: 0 6px 24px rgba(255,179,0,0.25), 0 2px 0 #e0e0e0;
+  }
+  #timerWidget.danger {
+    border-color: #E53935;
+    box-shadow: 0 6px 24px rgba(229,57,53,0.3), 0 2px 0 #e0e0e0;
+    animation: timerShake .5s ease-in-out infinite;
+  }
+  @keyframes timerShake {
+    0%,100%{transform:translateY(-50%) rotate(0deg)}
+    25%{transform:translateY(-50%) rotate(-2deg)}
+    75%{transform:translateY(-50%) rotate(2deg)}
+  }
+
+  .timer-label {
+    font-size: .68rem; font-weight: 900; color: #888;
+    text-transform: uppercase; letter-spacing: 1px; text-align: center;
+  }
+
+  /* SVG ring */
+  .timer-ring-wrap { position: relative; width: 54px; height: 54px; }
+  .timer-ring-wrap svg { transform: rotate(-90deg); }
+  .timer-track { fill: none; stroke: #E3F2FD; stroke-width: 5; }
+  .timer-fill  { fill: none; stroke: #1E88E5; stroke-width: 5; stroke-linecap: round;
+    transition: stroke-dashoffset .9s linear, stroke .4s; }
+  #timerWidget.warn  .timer-fill { stroke: #FFB300; }
+  #timerWidget.danger .timer-fill { stroke: #E53935; }
+
+  .timer-digits {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fredoka One', cursive; font-size: 1rem; color: #2D6FA3;
+    transition: color .4s;
+  }
+  #timerWidget.warn  .timer-digits { color: #F57C00; }
+  #timerWidget.danger .timer-digits { color: #C62828; }
+
+  .timer-icon { font-size: 1.3rem; }
+
+  /* Time-up overlay */
+  #timeUpOverlay {
+    position: fixed; inset: 0; z-index: 500;
+    background: rgba(0,0,0,.55); backdrop-filter: blur(4px);
+    display: none; align-items: center; justify-content: center;
+  }
+  #timeUpOverlay.show { display: flex; }
+  .timeup-box {
+    background: white; border-radius: 28px; padding: 40px 36px;
+    text-align: center; max-width: 360px; width: 90%;
+    box-shadow: 0 20px 60px rgba(0,0,0,.25);
+    animation: popIn .5s cubic-bezier(.34,1.4,.64,1);
+  }
+  .timeup-box .timeup-emoji { font-size: 64px; display: block; margin-bottom: 10px; }
+  .timeup-box h2 { font-family:'Fredoka One',cursive; font-size:1.9rem; color:#C62828; margin-bottom:8px; }
+  .timeup-box p  { font-size:1.05rem; color:#555; font-weight:600; margin-bottom:24px; line-height:1.5; }
+
+  .screen{display:none}
+  .screen.active{display:block}
+
+  @media(max-width:900px){
+    #timerWidget { right: 8px; min-width: 62px; padding: 10px 8px; }
+  }
+  @media(max-width:480px){
+    .question-text{font-size:1.15rem}
+    .option-btn{font-size:1.1rem;padding:14px 10px}
+    #timerWidget { top: auto; bottom: 18px; right: 12px; transform: none; flex-direction: row; min-width: unset; padding: 8px 14px; border-radius: 50px; gap: 10px; }
+    #timerWidget.danger { animation: none; }
+    .timer-ring-wrap { width: 44px; height: 44px; }
+    .timer-digits { font-size: .85rem; }
+    .timer-label { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cloud"></div>
+<div class="cloud"></div>
+<div class="cloud"></div>
+<div class="bg-star" style="top:15%;right:8%;animation-delay:0s">⭐</div>
+<div class="bg-star" style="top:40%;right:4%;animation-delay:1s">🌟</div>
+<div class="bg-star" style="top:70%;left:5%;animation-delay:2s">✨</div>
+<div class="confetti-wrap" id="confettiWrap"></div>
+
+<!-- TIMER WIDGET (fixed to side) -->
+<div id="timerWidget">
+  <span class="timer-label">Time<br>Left</span>
+  <div class="timer-ring-wrap">
+    <svg width="54" height="54" viewBox="0 0 54 54">
+      <circle class="timer-track" cx="27" cy="27" r="22"/>
+      <circle class="timer-fill" id="timerRing" cx="27" cy="27" r="22"
+        stroke-dasharray="138.2" stroke-dashoffset="0"/>
+    </svg>
+    <div class="timer-digits" id="timerDigits">30:00</div>
+  </div>
+  <span class="timer-icon">⏱️</span>
+</div>
+
+<!-- TIME-UP OVERLAY -->
+<div id="timeUpOverlay">
+  <div class="timeup-box">
+    <span class="timeup-emoji">⏰</span>
+    <h2>Time's Up!</h2>
+    <p>Great effort! Your 30 minutes are done. Let's see how you went and check the answers together.</p>
+    <button class="btn btn-primary" onclick="dismissTimeUp()">See My Results 📊</button>
+  </div>
+</div>
+
+<div class="container">
+  <header class="site-header">
+    <span class="mascot">🦉</span>
+    <h1>Maths Adventure!</h1>
+    <p>A fun numbers quiz for Year 2</p>
+  </header>
+
+  <!-- HOME -->
+  <div id="homeScreen" class="screen active">
+    <div class="card home-card">
+      <h2>Ready to play? 🎉</h2>
+      <p>Answer <strong>15 maths questions</strong> and see how many stars you can collect!</p>
+      <div class="info-grid">
+        <div class="info-box"><span class="icon">📝</span><span>15 Questions</span></div>
+        <div class="info-box"><span class="icon">⭐</span><span>Earn Stars</span></div>
+        <div class="info-box"><span class="icon">🔊</span><span>Read Aloud</span></div>
+        <div class="info-box"><span class="icon">🏆</span><span>Win a Badge</span></div>
+      </div>
+      <button class="btn btn-primary" onclick="startQuiz()">Let's Go! 🚀</button>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quizScreen" class="screen">
+    <div class="card">
+      <div class="progress-section">
+        <div class="progress-label">
+          <span id="progressText">Question 1 of 15</span>
+          <span id="scoreText">⭐ 0</span>
+        </div>
+        <div class="progress-bar-outer">
+          <div class="progress-bar-inner" id="progressBar" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="stars-row" id="starsRow"></div>
+
+      <div class="tts-bar">
+        <button class="tts-btn" id="ttsBtn" onclick="speakQuestion()">
+          <span>🔊</span> Read it to me
+        </button>
+      </div>
+
+      <span class="question-tag" id="questionTag">Number</span>
+      <div class="question-text" id="questionText"></div>
+
+      <div class="options-grid" id="optionsGrid"></div>
+
+      <div class="feedback-bubble" id="feedbackBubble">
+        <div class="fb-title" id="feedbackTitle"></div>
+        <div class="walkthrough" id="feedbackWalkthrough"></div>
+      </div>
+
+      <div class="next-btn-wrap">
+        <button class="btn btn-secondary" id="nextBtn" onclick="nextQuestion()" style="display:none">
+          Next Question ➡️
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="resultsScreen" class="screen">
+    <div class="card">
+      <div class="results-header">
+        <span class="trophy" id="trophyEmoji">🏆</span>
+        <h2 id="resultsTitle">Amazing work!</h2>
+        <div class="score-circle">
+          <span class="score-num" id="finalScore">0/15</span>
+          <span class="score-label">Your Score</span>
+        </div>
+        <div class="band-badge" id="bandBadge"></div>
+        <p class="results-message" id="resultsMessage"></p>
+      </div>
+      <h3 class="review-title">📚 Let's look back at all the questions:</h3>
+      <div id="reviewList"></div>
+      <div style="text-align:center">
+        <button class="btn btn-restart" onclick="restartQuiz()">🔄 Play Again!</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── QUESTION BANK ────────────────────────────────────────────────────────────
+// NSW Stage 1 Mathematics Syllabus
+// No visual scaffolds. No thinking prompts. No word/number highlighting.
+// Students read and interpret the question independently.
+// walkSteps shown ONLY after answering.
+
+const questionBank = [
+
+  // ── ADDITION ──────────────────────────────────────────────────────────────
+  {
+    id:1, tag:"Addition",
+    question:"Mia had 23 stickers. Her mum gave her 17 more. How many stickers does Mia have altogether?",
+    options:["30","40","50","36"], correct:1,
+    explanation:"Mia starts with 23 stickers and gets 17 more.",
+    walkSteps:["Add the tens: 20 + 10 = 30","Add the ones: 3 + 7 = 10","30 + 10 = 40 stickers!"]
+  },
+  {
+    id:2, tag:"Addition",
+    question:"There are 42 birds in a tree. Ten more birds fly in and join them. How many birds are in the tree now?",
+    options:["52","42","32","50"], correct:0,
+    explanation:"We start with 42 birds and 10 more arrive.",
+    walkSteps:["Adding 10 changes the tens digit by 1","4 tens becomes 5 tens","42 + 10 = 52 birds!"]
+  },
+  {
+    id:3, tag:"Addition",
+    question:"Liam has 34 football cards. He finds 15 more in his bag. How many cards does he have now?",
+    options:["49","39","44","50"], correct:0,
+    explanation:"We add 34 and 15 together.",
+    walkSteps:["Add the tens: 30 + 10 = 40","Add the ones: 4 + 5 = 9","40 + 9 = 49 cards!"]
+  },
+  {
+    id:4, tag:"Addition",
+    question:"A bookshelf has 26 books on the top row and 14 books on the bottom row. How many books are there altogether?",
+    options:["30","40","38","42"], correct:1,
+    explanation:"We add the books on both rows.",
+    walkSteps:["Add the tens: 20 + 10 = 30","Add the ones: 6 + 4 = 10","30 + 10 = 40 books!"]
+  },
+  {
+    id:5, tag:"Addition",
+    question:"Ruby scored 45 points in a game. Then she scored 10 more points. What is her total score?",
+    options:["55","50","60","45"], correct:0,
+    explanation:"We add 45 and 10 together.",
+    walkSteps:["Adding 10 moves the tens digit up by 1","4 tens becomes 5 tens","45 + 10 = 55 points!"]
+  },
+  {
+    id:6, tag:"Addition",
+    question:"A farmer has 38 sheep in one paddock and 22 sheep in another paddock. How many sheep does the farmer have in total?",
+    options:["50","60","56","62"], correct:1,
+    explanation:"We add 38 and 22 together.",
+    walkSteps:["Add the tens: 30 + 20 = 50","Add the ones: 8 + 2 = 10","50 + 10 = 60 sheep!"]
+  },
+  {
+    id:7, tag:"Addition",
+    question:"At the beach, Chloe collected 19 shells on Monday and 21 shells on Tuesday. How many shells did she collect in total?",
+    options:["30","38","40","42"], correct:2,
+    explanation:"We add 19 and 21 together.",
+    walkSteps:["Add the tens: 10 + 20 = 30","Add the ones: 9 + 1 = 10","30 + 10 = 40 shells!"]
+  },
+
+  // ── SUBTRACTION ───────────────────────────────────────────────────────────
+  {
+    id:8, tag:"Subtraction",
+    question:"A fruit shop had 35 apples. Customers bought 12 of them. How many apples are left in the shop?",
+    options:["23","47","20","25"], correct:0,
+    explanation:"We start with 35 apples and 12 are sold.",
+    walkSteps:["Subtract the ones: 5 − 2 = 3","Subtract the tens: 30 − 10 = 20","20 + 3 = 23 apples left!"]
+  },
+  {
+    id:9, tag:"Subtraction",
+    question:"There are 50 people at a party. Then 20 people go home early. How many people are still at the party?",
+    options:["20","30","40","10"], correct:1,
+    explanation:"50 people are at the party and 20 leave.",
+    walkSteps:["Subtract the tens: 5 tens − 2 tens = 3 tens","3 tens = 30","30 people still at the party!"]
+  },
+  {
+    id:10, tag:"Subtraction",
+    question:"A bag had 60 balloons. 25 of them popped. How many balloons are left?",
+    options:["35","45","30","85"], correct:0,
+    explanation:"We start with 60 balloons and 25 pop.",
+    walkSteps:["Subtract the tens: 60 − 20 = 40","Subtract the ones: 40 − 5 = 35","35 balloons are left!"]
+  },
+  {
+    id:11, tag:"Subtraction",
+    question:"Jasper had 47 marbles. He gave 13 of them to his friend. How many marbles does Jasper have now?",
+    options:["34","60","30","44"], correct:0,
+    explanation:"We start with 47 marbles and take away 13.",
+    walkSteps:["Subtract the ones: 7 − 3 = 4","Subtract the tens: 40 − 10 = 30","30 + 4 = 34 marbles!"]
+  },
+  {
+    id:12, tag:"Subtraction",
+    question:"There were 70 children on the oval. Then 30 went inside for lunch. How many children stayed outside?",
+    options:["40","30","50","100"], correct:0,
+    explanation:"We start with 70 children and 30 go inside.",
+    walkSteps:["Subtract the tens: 7 tens − 3 tens = 4 tens","4 tens = 40","40 children stayed outside!"]
+  },
+  {
+    id:13, tag:"Subtraction",
+    question:"A library had 85 books on the shelf. A class borrowed 24 of them. How many books are still on the shelf?",
+    options:["61","71","59","109"], correct:0,
+    explanation:"We start with 85 books and 24 are borrowed.",
+    walkSteps:["Subtract the ones: 5 − 4 = 1","Subtract the tens: 80 − 20 = 60","60 + 1 = 61 books!"]
+  },
+
+  // ── MULTIPLICATION ────────────────────────────────────────────────────────
+  {
+    id:14, tag:"Multiplication",
+    question:"There are 2 boxes. Each box holds 5 crayons. How many crayons are there altogether?",
+    options:["7","15","10","25"], correct:2,
+    explanation:"2 groups of 5 crayons.",
+    walkSteps:["5 + 5 = 10","Two groups of 5 make 10","10 crayons altogether!"]
+  },
+  {
+    id:15, tag:"Multiplication",
+    question:"There are 3 bags. Each bag has 4 apples inside. How many apples are there in total?",
+    options:["7","12","9","10"], correct:1,
+    explanation:"3 groups of 4 apples.",
+    walkSteps:["4 + 4 + 4 = 12","Three groups of 4 make 12","12 apples in total!"]
+  },
+  {
+    id:16, tag:"Multiplication",
+    question:"There are 5 shelves in the library. Each shelf holds 2 books. How many books are on the shelves altogether?",
+    options:["7","3","10","12"], correct:2,
+    explanation:"5 groups of 2 books.",
+    walkSteps:["2 + 2 + 2 + 2 + 2 = 10","Five groups of 2 make 10","10 books altogether!"]
+  },
+  {
+    id:17, tag:"Multiplication",
+    question:"Priya has 4 packets of stickers. Each packet holds 3 stickers. How many stickers does she have altogether?",
+    options:["7","10","12","8"], correct:2,
+    explanation:"4 groups of 3 stickers.",
+    walkSteps:["3 + 3 + 3 + 3 = 12","Four groups of 3 make 12","12 stickers altogether!"]
+  },
+  {
+    id:18, tag:"Multiplication",
+    question:"A spider has 8 legs. How many legs do 2 spiders have altogether?",
+    options:["10","14","16","18"], correct:2,
+    explanation:"2 groups of 8 legs.",
+    walkSteps:["8 + 8 = 16","Two groups of 8 make 16","16 legs altogether!"]
+  },
+
+  // ── DIVISION ──────────────────────────────────────────────────────────────
+  {
+    id:19, tag:"Division",
+    question:"A baker has 24 cookies. She puts them equally into 2 bags. How many cookies go in each bag?",
+    options:["12","14","8","16"], correct:0,
+    explanation:"24 cookies shared equally into 2 bags.",
+    walkSteps:["Think: what number times 2 equals 24?","12 × 2 = 24","12 cookies in each bag!"]
+  },
+  {
+    id:20, tag:"Division",
+    question:"Owen has 12 lollies. He shares them equally among 3 friends. How many lollies does each friend get?",
+    options:["3","4","5","6"], correct:1,
+    explanation:"12 lollies shared equally into 3 groups.",
+    walkSteps:["Think: what number times 3 equals 12?","4 × 3 = 12","Each friend gets 4 lollies!"]
+  },
+  {
+    id:21, tag:"Division",
+    question:"A teacher has 20 pencils. She puts them equally into 4 cups. How many pencils are in each cup?",
+    options:["5","4","6","8"], correct:0,
+    explanation:"20 pencils shared equally into 4 cups.",
+    walkSteps:["Think: what number times 4 equals 20?","5 × 4 = 20","5 pencils in each cup!"]
+  },
+  {
+    id:22, tag:"Division",
+    question:"18 grapes are shared equally between 3 children. How many grapes does each child get?",
+    options:["4","5","6","9"], correct:2,
+    explanation:"18 grapes shared equally into 3 groups.",
+    walkSteps:["Think: what number times 3 equals 18?","6 × 3 = 18","Each child gets 6 grapes!"]
+  },
+
+  // ── PLACE VALUE ───────────────────────────────────────────────────────────
+  {
+    id:23, tag:"Place Value",
+    question:"In the number 64, what does the digit 6 stand for?",
+    options:["6 ones","6 tens","64","16"], correct:1,
+    explanation:"The 6 is in the tens place in 64.",
+    walkSteps:["64 has 6 in the tens place and 4 in the ones place","6 tens = 60","The 6 stands for 6 tens!"]
+  },
+  {
+    id:24, tag:"Place Value",
+    question:"In the number 82, what does the digit 8 stand for?",
+    options:["8 ones","8 tens","82","18"], correct:1,
+    explanation:"The 8 is in the tens place in 82.",
+    walkSteps:["82 has 8 in the tens place and 2 in the ones place","8 tens = 80","The 8 stands for 80!"]
+  },
+  {
+    id:25, tag:"Place Value",
+    question:"Which number has 5 tens and 3 ones?",
+    options:["35","53","503","350"], correct:1,
+    explanation:"5 tens and 3 ones makes 53.",
+    walkSteps:["5 tens = 50","3 ones = 3","50 + 3 = 53!"]
+  },
+  {
+    id:26, tag:"Place Value",
+    question:"What is the value of the digit 7 in the number 79?",
+    options:["7","70","79","17"], correct:1,
+    explanation:"The 7 is in the tens place in 79.",
+    walkSteps:["79 has 7 in the tens place","7 tens = 70","The 7 stands for 70!"]
+  },
+  {
+    id:27, tag:"Place Value",
+    question:"Which number has 3 tens and 8 ones?",
+    options:["83","308","38","830"], correct:2,
+    explanation:"3 tens and 8 ones makes 38.",
+    walkSteps:["3 tens = 30","8 ones = 8","30 + 8 = 38!"]
+  },
+
+  // ── NUMBER PATTERNS ───────────────────────────────────────────────────────
+  {
+    id:28, tag:"Number Patterns",
+    question:"Jack is counting: 4, 8, 12, 16 ... What is the next number in his pattern?",
+    options:["18","20","17","24"], correct:1,
+    explanation:"The pattern adds 4 each time.",
+    walkSteps:["8 − 4 = 4, so the rule is add 4","16 + 4 = 20","The next number is 20!"]
+  },
+  {
+    id:29, tag:"Number Patterns",
+    question:"A pattern goes: 2, 4, 6, 8 ... What number comes next?",
+    options:["9","10","12","6"], correct:1,
+    explanation:"The pattern adds 2 each time.",
+    walkSteps:["The rule is add 2","8 + 2 = 10","The next number is 10!"]
+  },
+  {
+    id:30, tag:"Number Patterns",
+    question:"A pattern goes: 10, 20, 30 ... What number comes next?",
+    options:["40","50","35","60"], correct:0,
+    explanation:"The pattern adds 10 each time.",
+    walkSteps:["The rule is add 10","30 + 10 = 40","The next number is 40!"]
+  },
+  {
+    id:31, tag:"Number Patterns",
+    question:"A pattern goes: 3, 6, 9 ... What number comes next?",
+    options:["12","15","10","6"], correct:0,
+    explanation:"The pattern adds 3 each time.",
+    walkSteps:["The rule is add 3","9 + 3 = 12","The next number is 12!"]
+  },
+  {
+    id:32, tag:"Number Patterns",
+    question:"A pattern goes: 5, 10, 15, 20, 25 ... What number comes next?",
+    options:["28","30","35","26"], correct:1,
+    explanation:"The pattern adds 5 each time.",
+    walkSteps:["The rule is add 5","25 + 5 = 30","The next number is 30!"]
+  },
+
+  // ── COMPARING NUMBERS ─────────────────────────────────────────────────────
+  {
+    id:33, tag:"Comparing Numbers",
+    question:"Tom scores 67 points. Ava scores 76 points. Sam scores 57 points. Lily scores 65 points. Who scored the most points?",
+    options:["Tom — 67","Ava — 76","Sam — 57","Lily — 65"], correct:1,
+    explanation:"We compare the numbers to find the biggest.",
+    walkSteps:["Look at the tens digits: 6, 7, 5, 6","7 is the biggest tens digit","76 is the biggest — Ava scored the most!"]
+  },
+  {
+    id:34, tag:"Comparing Numbers",
+    question:"Four children measured their long jumps: Alex jumped 45 cm, Bella jumped 67 cm, Carlos jumped 32 cm and Dani jumped 50 cm. Who jumped the furthest?",
+    options:["Alex — 45 cm","Bella — 67 cm","Carlos — 32 cm","Dani — 50 cm"], correct:1,
+    explanation:"We compare the distances to find the biggest.",
+    walkSteps:["Look at the tens digits: 4, 6, 3, 5","6 is the biggest tens digit","67 is the biggest — Bella jumped furthest!"]
+  },
+  {
+    id:35, tag:"Comparing Numbers",
+    question:"Which of these numbers is the smallest: 45, 54, 32, 23?",
+    options:["45","54","32","23"], correct:3,
+    explanation:"We compare the numbers to find the smallest.",
+    walkSteps:["Look at the tens digits: 4, 5, 3, 2","2 is the smallest tens digit","23 is the smallest number!"]
+  },
+
+  // ── MONEY ─────────────────────────────────────────────────────────────────
+  {
+    id:36, tag:"Money",
+    question:"Ben has $10. He buys a toy car for $4. How much money does Ben have left?",
+    options:["$14","$4","$6","$5"], correct:2,
+    explanation:"Ben starts with $10 and spends $4.",
+    walkSteps:["$10 − $4 = $6","Think: 4 + ? = 10","$6 is left!"]
+  },
+  {
+    id:37, tag:"Money",
+    question:"Nina has $5 in her piggy bank. Her grandma gives her $3 more. How much money does Nina have now?",
+    options:["$8","$2","$15","$7"], correct:0,
+    explanation:"Nina starts with $5 and gets $3 more.",
+    walkSteps:["$5 + $3 = $8","Nina now has $8!"]
+  },
+  {
+    id:38, tag:"Money",
+    question:"Marcus has $15. He spends $6 at the canteen. How much money does he have left?",
+    options:["$21","$9","$10","$6"], correct:1,
+    explanation:"Marcus starts with $15 and spends $6.",
+    walkSteps:["$15 − $6 = $9","Think: 6 + ? = 15","$9 is left!"]
+  },
+  {
+    id:39, tag:"Money",
+    question:"A chocolate bar costs $2. Ella buys 3 chocolate bars. How much does she spend altogether?",
+    options:["$5","$6","$9","$8"], correct:1,
+    explanation:"3 bars at $2 each.",
+    walkSteps:["$2 + $2 + $2 = $6","Three groups of $2 make $6","Ella spends $6 altogether!"]
+  },
+
+  // ── TIME ──────────────────────────────────────────────────────────────────
+  {
+    id:40, tag:"Time",
+    question:"How many minutes does it take for the minute hand to go all the way around the clock once?",
+    options:["30 minutes","100 minutes","12 minutes","60 minutes"], correct:3,
+    explanation:"One full turn of the minute hand equals 1 hour.",
+    walkSteps:["There are 60 minute marks around the clock face","The minute hand passes all of them once","1 full turn = 60 minutes!"]
+  },
+  {
+    id:41, tag:"Time",
+    question:"School starts at 9 o'clock and morning tea is at 11 o'clock. How many hours until morning tea?",
+    options:["1 hour","2 hours","3 hours","4 hours"], correct:1,
+    explanation:"We count the hours from 9 o'clock to 11 o'clock.",
+    walkSteps:["Count on from 9: 10, 11","That is 2 jumps","2 hours until morning tea!"]
+  },
+  {
+    id:42, tag:"Time",
+    question:"How many days are in one week?",
+    options:["5","6","7","8"], correct:2,
+    explanation:"There are 7 days in a week.",
+    walkSteps:["Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday","Count them: 1, 2, 3, 4, 5, 6, 7","7 days in a week!"]
+  },
+  {
+    id:43, tag:"Time",
+    question:"How many months are in one year?",
+    options:["10","11","12","13"], correct:2,
+    explanation:"There are 12 months in a year.",
+    walkSteps:["January through to December","Count them: 1, 2, 3 ... 12","12 months in a year!"]
+  },
+
+  // ── FRACTIONS ─────────────────────────────────────────────────────────────
+  {
+    id:44, tag:"Fractions",
+    question:"Zara cuts her pizza into 4 equal slices. She eats one slice. What fraction of the pizza did she eat?",
+    options:["½","¼","⅓","¾"], correct:1,
+    explanation:"The pizza is cut into 4 equal pieces and Zara ate 1 of them.",
+    walkSteps:["Bottom number = total pieces = 4","Top number = pieces eaten = 1","Zara ate ¼!"]
+  },
+  {
+    id:45, tag:"Fractions",
+    question:"An orange is cut into 2 equal halves. Sam eats one half. What fraction did Sam eat?",
+    options:["¼","⅓","½","¾"], correct:2,
+    explanation:"The orange is cut into 2 equal pieces and Sam ate 1.",
+    walkSteps:["Bottom number = total pieces = 2","Top number = pieces eaten = 1","Sam ate ½!"]
+  },
+  {
+    id:46, tag:"Fractions",
+    question:"A chocolate bar is broken into 4 equal pieces. Tom eats 3 pieces. What fraction did Tom eat?",
+    options:["¼","½","⅓","¾"], correct:3,
+    explanation:"The bar has 4 equal pieces and Tom ate 3 of them.",
+    walkSteps:["Bottom number = total pieces = 4","Top number = pieces eaten = 3","Tom ate ¾!"]
+  },
+
+  // ── MEASUREMENT ───────────────────────────────────────────────────────────
+  {
+    id:47, tag:"Measurement",
+    question:"A piece of ribbon is 1 metre long. How many centimetres long is that?",
+    options:["10 cm","1000 cm","100 cm","50 cm"], correct:2,
+    explanation:"We convert 1 metre into centimetres.",
+    walkSteps:["1 metre = 100 centimetres","Think of 100 tiny steps = 1 big step","1 metre = 100 cm!"]
+  },
+  {
+    id:48, tag:"Measurement",
+    question:"Maya's desk is 80 centimetres wide. Her teacher's desk is 1 metre wide. Whose desk is wider?",
+    options:["Maya's — 80 cm","Teacher's — 1 m","They are the same","Cannot tell"], correct:1,
+    explanation:"We compare 80 cm with 1 metre.",
+    walkSteps:["1 metre = 100 centimetres","Compare: 80 cm vs 100 cm","100 cm is bigger — the teacher's desk is wider!"]
+  },
+  {
+    id:49, tag:"Measurement",
+    question:"A bag of apples weighs 2 kilograms. A bag of oranges weighs 3 kilograms. What is the total weight of both bags?",
+    options:["1 kg","4 kg","5 kg","6 kg"], correct:2,
+    explanation:"We add the weights of both bags.",
+    walkSteps:["2 kg + 3 kg = 5 kg","The total weight is 5 kilograms!"]
+  },
+
+  // ── SHAPES ────────────────────────────────────────────────────────────────
+  {
+    id:50, tag:"Shapes",
+    question:"How many sides does a triangle have?",
+    options:["3","4","5","6"], correct:0,
+    explanation:"A triangle has 3 straight sides.",
+    walkSteps:["Count: bottom, left, right","That is 3 sides","Tri means three!"]
+  },
+  {
+    id:51, tag:"Shapes",
+    question:"How many sides does a rectangle have?",
+    options:["3","4","5","6"], correct:1,
+    explanation:"A rectangle has 4 straight sides.",
+    walkSteps:["Top, bottom, left, right","Count: 1, 2, 3, 4","A rectangle has 4 sides!"]
+  },
+  {
+    id:52, tag:"Shapes",
+    question:"A shape has 4 equal sides and 4 corners. What shape is it?",
+    options:["Rectangle","Triangle","Square","Circle"], correct:2,
+    explanation:"A square has 4 equal sides and 4 corners.",
+    walkSteps:["4 sides that are all the same length","4 corners","That is a square!"]
+  },
+  {
+    id:53, tag:"Shapes",
+    question:"How many corners does a square have?",
+    options:["3","4","5","6"], correct:1,
+    explanation:"A square has 4 corners.",
+    walkSteps:["Count the corners: top-left, top-right, bottom-left, bottom-right","1, 2, 3, 4","A square has 4 corners!"]
+  },
+
+  // ── SKIP COUNTING ─────────────────────────────────────────────────────────
+  {
+    id:54, tag:"Skip Counting",
+    question:"Oscar is counting by 2s starting from 0. Which number does he say after 16?",
+    options:["17","18","20","14"], correct:1,
+    explanation:"We are skip counting by 2s.",
+    walkSteps:["The rule is add 2 each time","16 + 2 = 18","The next number is 18!"]
+  },
+  {
+    id:55, tag:"Skip Counting",
+    question:"A pattern counts by 10s: 30, 40, 50 ... What number comes next?",
+    options:["55","60","70","51"], correct:1,
+    explanation:"We are counting by 10s.",
+    walkSteps:["The rule is add 10 each time","50 + 10 = 60","The next number is 60!"]
+  },
+
+  // ── WORD PROBLEMS ─────────────────────────────────────────────────────────
+  {
+    id:56, tag:"Word Problem",
+    question:"There were 32 children on a bus. At the next stop, 8 more children got on. How many children are on the bus now?",
+    options:["24","38","40","42"], correct:2,
+    explanation:"We add the children already on the bus to those who got on.",
+    walkSteps:["32 children + 8 more","32 + 8 = 40","40 children on the bus!"]
+  },
+  {
+    id:57, tag:"Word Problem",
+    question:"A pet shop has 25 fish in one tank and 15 fish in another tank. How many fish are there altogether?",
+    options:["30","35","40","45"], correct:2,
+    explanation:"We add the fish in both tanks.",
+    walkSteps:["25 + 15","Add the tens: 20 + 10 = 30. Add the ones: 5 + 5 = 10","30 + 10 = 40 fish!"]
+  },
+  {
+    id:58, tag:"Word Problem",
+    question:"Ella has 18 stickers. She uses 7 of them to decorate her book. How many stickers does she have left?",
+    options:["11","25","9","12"], correct:0,
+    explanation:"We subtract the stickers she used.",
+    walkSteps:["18 − 7 = 11","Think: 7 + ? = 18","Ella has 11 stickers left!"]
+  },
+  {
+    id:59, tag:"Word Problem",
+    question:"A class has 28 students. 13 students are girls. How many are boys?",
+    options:["15","41","13","18"], correct:0,
+    explanation:"We subtract the girls from the total to find the boys.",
+    walkSteps:["28 − 13 = 15","Think: 13 + ? = 28","There are 15 boys!"]
+  },
+  {
+    id:60, tag:"Word Problem",
+    question:"A farmer collects eggs each morning. On Monday she collected 24 eggs. On Tuesday she collected 16 eggs. How many eggs did she collect altogether?",
+    options:["30","38","40","48"], correct:2,
+    explanation:"We add the eggs from both days.",
+    walkSteps:["24 + 16","Add the tens: 20 + 10 = 30. Add the ones: 4 + 6 = 10","30 + 10 = 40 eggs!"]
+  }
+];
+
+// ─── SHUFFLE HELPER ───────────────────────────────────────────────────────────
+function shuffleArray(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+}
+
+// ─── STATE ────────────────────────────────────────────────────────────────────
+let questions = [];
+let currentQ = 0, score = 0, userAnswers = [], answered = false;
+const TOTAL = 15;
+
+// ─── TEXT-TO-SPEECH ───────────────────────────────────────────────────────────
+function speakQuestion() {
+  if (!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+
+  const q = questions[currentQ];
+  const letters = ['A','B','C','D'];
+  const spokenText = q.question + '.  ' +
+    q.options.map((o,i) => `Option ${letters[i]}: ${o}`).join('.  ');
+
+  const utt = new SpeechSynthesisUtterance(spokenText);
+  utt.rate = 0.86; utt.pitch = 1.05; utt.lang = 'en-AU';
+
+  const btn = document.getElementById('ttsBtn');
+  btn.classList.add('speaking');
+  btn.innerHTML = '<span>🔊</span> Reading…';
+
+  const reset = () => { btn.classList.remove('speaking'); btn.innerHTML = '<span>🔊</span> Read it to me'; };
+  utt.onend = reset; utt.onerror = reset;
+  window.speechSynthesis.speak(utt);
+}
+
+function stopTTS() {
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  const btn = document.getElementById('ttsBtn');
+  if (btn) { btn.classList.remove('speaking'); btn.innerHTML = '<span>🔊</span> Read it to me'; }
+}
+
+// ─── QUIZ FLOW ────────────────────────────────────────────────────────────────
+function startQuiz() {
+  currentQ = 0; score = 0; userAnswers = [];
+  const pool = [...questionBank];
+  shuffleArray(pool);
+  questions = pool.slice(0, TOTAL);
+  buildStarsRow();
+  showScreen('quizScreen');
+  renderQuestion();
+  startTimer();
+}
+
+function buildStarsRow() {
+  const row = document.getElementById('starsRow');
+  row.innerHTML = '';
+  for (let i = 0; i < TOTAL; i++) {
+    const s = document.createElement('span');
+    s.className = 'star-dot'; s.id = 'star-'+i; s.textContent = '⬜';
+    row.appendChild(s);
+  }
+}
+
+function renderQuestion() {
+  stopTTS();
+  answered = false;
+  const q = questions[currentQ];
+
+  document.getElementById('progressText').textContent = `Question ${currentQ+1} of ${TOTAL}`;
+  document.getElementById('scoreText').textContent = `⭐ ${score}`;
+  document.getElementById('progressBar').style.width = `${(currentQ/TOTAL)*100}%`;
+  document.getElementById('questionTag').textContent = q.tag;
+
+  // Plain text — no highlighting, no annotation
+  document.getElementById('questionText').textContent = q.question;
+
+  // Option buttons
+  const grid = document.getElementById('optionsGrid');
+  grid.innerHTML = '';
+  ['A','B','C','D'].forEach((l,i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `<span class="opt-letter">${l}</span>${q.options[i]}`;
+    btn.onclick = () => selectAnswer(i);
+    grid.appendChild(btn);
+  });
+
+  document.getElementById('feedbackBubble').className = 'feedback-bubble';
+  document.getElementById('nextBtn').style.display = 'none';
+}
+
+function selectAnswer(idx) {
+  if (answered) return;
+  answered = true;
+  stopTTS();
+
+  const q = questions[currentQ];
+  const ok = idx === q.correct;
+  userAnswers.push(idx);
+
+  document.querySelectorAll('.option-btn').forEach((btn,i) => {
+    btn.disabled = true;
+    if (i === q.correct) btn.classList.add('correct');
+    if (i === idx && !ok) btn.classList.add('wrong');
+  });
+
+  const dot = document.getElementById('star-'+currentQ);
+  dot.className = 'star-dot earned';
+  dot.textContent = ok ? '⭐' : '❌';
+  if (ok) score++;
+  document.getElementById('scoreText').textContent = `⭐ ${score}`;
+
+  const stepsHTML = (q.walkSteps||[]).length
+    ? `<ul class="walk-steps">${q.walkSteps.map(s=>`<li>${s}</li>`).join('')}</ul>` : '';
+
+  const fb  = document.getElementById('feedbackBubble');
+  const fbT = document.getElementById('feedbackTitle');
+  const fbW = document.getElementById('feedbackWalkthrough');
+
+  if (ok) {
+    fb.className  = 'feedback-bubble correct-fb show';
+    fbT.textContent = '🎉 Correct! Well done!';
+    fbW.innerHTML   = `<strong>${q.explanation}</strong>${stepsHTML}`;
+  } else {
+    fb.className  = 'feedback-bubble wrong-fb show';
+    fbT.textContent = "Not quite — let's think it through! 🤔";
+    fbW.innerHTML   = `<strong>${q.explanation}</strong>${stepsHTML}`;
+  }
+
+  document.getElementById('nextBtn').style.display = 'inline-block';
+}
+
+function nextQuestion() {
+  currentQ++;
+  if (currentQ < TOTAL) renderQuestion();
+  else showResults();
+}
+
+function showResults() {
+  stopTTS();
+  stopTimer();
+  document.getElementById('progressBar').style.width = '100%';
+  showScreen('resultsScreen');
+  renderResults();
+  if (score >= 12) launchConfetti();
+}
+
+function renderResults() {
+  const pct = score / TOTAL;
+  let band, bc, trophy, title, msg;
+  if (pct >= 0.87)      { band='🌟 Band 3 — Superstar!'; bc='band-3'; trophy='🏆'; title='You are a Maths Superstar!'; msg='Absolutely brilliant! You know your maths really well. Keep it up!'; }
+  else if (pct >= 0.67) { band='⭐ Band 2 — At Standard'; bc='band-2'; trophy='🥇'; title='Great work!'; msg="You're doing really well! Keep practising and you'll reach the top!"; }
+  else if (pct >= 0.40) { band='🌱 Band 1 — Growing';    bc='band-1'; trophy='🦸'; title='Good effort!'; msg='You tried really hard! Read through the walkthroughs below to help you improve.'; }
+  else                   { band='💪 Keep Trying!';         bc='band-0'; trophy='💪'; title="Don't give up!"; msg='Maths takes practice. Read through the walkthroughs and try again — you can do it!'; }
+
+  document.getElementById('trophyEmoji').textContent    = trophy;
+  document.getElementById('resultsTitle').textContent   = title;
+  document.getElementById('finalScore').textContent     = `${score}/${TOTAL}`;
+  document.getElementById('bandBadge').textContent      = band;
+  document.getElementById('bandBadge').className        = 'band-badge ' + bc;
+  document.getElementById('resultsMessage').textContent = timerExpired
+    ? msg + ' ⏰ Time ran out — any unanswered questions are shown below.'
+    : msg;
+
+  const list = document.getElementById('reviewList');
+  list.innerHTML = '';
+  questions.forEach((q,i) => {
+    const ok = userAnswers[i] === q.correct;
+    const item = document.createElement('div');
+    item.className = `review-item ${ok?'correct-item':'wrong-item'}`;
+    item.style.animationDelay = `${i*.05}s`;
+    const uAns = userAnswers[i] === -1 ? '— not answered ⏰' : (q.options[userAnswers[i]] ?? 'No answer');
+    const cAns = q.options[q.correct];
+    const stepsHTML = (!ok && (q.walkSteps||[]).length)
+      ? `<ul class="walk-steps" style="margin-top:6px">${q.walkSteps.map(s=>`<li>${s}</li>`).join('')}</ul>` : '';
+    item.innerHTML = `
+      <div class="ri-header">
+        <div class="ri-badge ${ok?'ok':'no'}">${ok?'✓':'✗'}</div>
+        <div class="ri-q">Q${i+1}: ${q.question}</div>
+      </div>
+      <div class="ri-answer">Your answer: <span>${uAns}</span> &nbsp;|&nbsp; Correct: <span style="color:#2E7D32">${cAns}</span></div>
+      ${!ok ? `<div class="ri-explanation">💡 ${q.explanation}${stepsHTML}</div>` : ''}
+    `;
+    list.appendChild(item);
+  });
+}
+
+function restartQuiz() { stopTimer(); showScreen('homeScreen'); }
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function launchConfetti() {
+  const wrap = document.getElementById('confettiWrap');
+  wrap.innerHTML = '';
+  const colors = ['#FFD54F','#4FC3F7','#66BB6A','#FF7043','#AB47BC','#FF80AB'];
+  for (let i = 0; i < 90; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti-piece';
+    c.style.cssText = `left:${Math.random()*100}vw;background:${colors[~~(Math.random()*colors.length)]};width:${8+Math.random()*10}px;height:${8+Math.random()*10}px;border-radius:${Math.random()>.5?'50%':'3px'};animation-duration:${2+Math.random()*2}s;animation-delay:${Math.random()*1.5}s`;
+    wrap.appendChild(c);
+    c.addEventListener('animationend', () => c.remove());
+  }
+}
+
+// ─── TIMER ───────────────────────────────────────────────────────────────────
+const TIMER_TOTAL = 30 * 60;
+let timerSecondsLeft = TIMER_TOTAL;
+let timerInterval = null;
+let timerExpired = false;
+const CIRCUMFERENCE = 2 * Math.PI * 22;
+
+function startTimer() {
+  timerSecondsLeft = TIMER_TOTAL;
+  timerExpired = false;
+  const widget = document.getElementById('timerWidget');
+  widget.classList.add('show');
+  widget.classList.remove('warn','danger');
+  updateTimerDisplay();
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    timerSecondsLeft--;
+    updateTimerDisplay();
+    if (timerSecondsLeft <= 0) {
+      clearInterval(timerInterval);
+      timerExpired = true;
+      onTimerExpired();
+    }
+  }, 1000);
+}
+
+function stopTimer() {
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = null;
+  document.getElementById('timerWidget').classList.remove('show');
+}
+
+function updateTimerDisplay() {
+  const mins = Math.floor(timerSecondsLeft / 60);
+  const secs = timerSecondsLeft % 60;
+  document.getElementById('timerDigits').textContent =
+    `${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+  const offset = CIRCUMFERENCE * (1 - timerSecondsLeft / TIMER_TOTAL);
+  document.getElementById('timerRing').style.strokeDashoffset = offset;
+  const widget = document.getElementById('timerWidget');
+  widget.classList.remove('warn','danger');
+  if (timerSecondsLeft <= 60)       widget.classList.add('danger');
+  else if (timerSecondsLeft <= 300) widget.classList.add('warn');
+}
+
+function onTimerExpired() {
+  stopTTS();
+  while (userAnswers.length < TOTAL) userAnswers.push(-1);
+  document.getElementById('timeUpOverlay').classList.add('show');
+}
+
+function dismissTimeUp() {
+  document.getElementById('timeUpOverlay').classList.remove('show');
+  stopTimer();
+  showResults();
+}
+</script>
+-e </body>
+</html>
